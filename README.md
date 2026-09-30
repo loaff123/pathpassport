@@ -88,7 +88,7 @@ import {audit, parseManifest} from './dist/core.js';
 const report = audit(parseManifest('["Assets/a", "assets/b"]'));
 ```
 
-Tests include UTF-8/UTF-16 distinctions, Turkish I/sharp S, malformed ZIPs, no-decompression bomb metadata, unchanged input hashes, newline Git paths, report escaping and CLI/browser parity. Windows/Linux CI is configured, not claimed as run. See [QA](docs/QA.md) and [measured benchmarks](docs/BENCHMARKS.md).
+Tests include UTF-8/UTF-16 distinctions, Turkish I/sharp S, malformed ZIPs, no-decompression bomb metadata, unchanged input hashes, newline Git paths, report escaping and CLI/browser parity. Windows/Linux CI passed on Node 22 and 24 for the initial release commit ([run](https://github.com/loaff123/pathpassport/actions/runs/36729736624)). See [QA](docs/QA.md) and [measured benchmarks](docs/BENCHMARKS.md).
 
 ## Developing
 

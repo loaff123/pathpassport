@@ -3,3 +3,5 @@ dist/
 site-dist/
 *.tgz
 .sites-runtime/
+.output/
+.openai/

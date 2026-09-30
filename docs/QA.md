@@ -15,6 +15,6 @@ Local verification on 2026-09-30, Node v24.19.0 / Linux x64:
 
 DOM tests execute the real bundled app in happy-dom. They do not prove browser layout, screen-reader behavior or touchscreen usability. The cloud browser could not open the local HTTP preview (net::ERR_BLOCKED_BY_CLIENT), so no bypass was attempted. **Desktop pixel QA, mobile pixel QA and real-browser download behavior remain unverified.** Responsive CSS and native semantic controls are included, with visible keyboard focus and reduced-motion support.
 
-Windows/Linux CI is configured for Node 22 and 24. Remote run status is tracked on the repository Actions page; do not infer remote success from the local record here. Windows tests avoid creating filenames forbidden by Windows itself, while pure-core tests still cover those names.
+GitHub Actions run [36729736624](https://github.com/loaff123/pathpassport/actions/runs/36729736624) completed successfully for commit bf1b146c5fbbdd8c43c02f3c4d49b89d62e2c4bd across Windows/Linux and Node 22/24. This is a recorded release-baseline result; check the Actions page for later commits. Windows tests avoid creating filenames forbidden by Windows itself, while pure-core tests still cover those names.
 
 The parser verifies supported name metadata, not ZIP payload integrity or malware safety. A valid metadata result may coexist with corrupt compressed content. Unsupported encoding is never silently guessed. Unicode comparison warnings remain conservative heuristics.
