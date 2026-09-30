@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      name="description"
+      content="Inspect filename compatibility and ZIP name conflicts locally, without extracting or changing files."
+    />
+    <meta name="color-scheme" content="light" />
+    <title>PathPassport · Before files cross platforms</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232c56e8'/%3E%3Cpath d='M17 48V16h17a11 11 0 0 1 0 22H24' fill='none' stroke='white' stroke-width='6'/%3E%3C/svg%3E"
+    />
+    <style>
+      /*STYLE*/
+    </style>
+  </head>
+  <body>
+    <a class="skip" href="#workspace">Skip to audit workspace</a>
+    <div class="app-shell">
+      <header class="topbar">
+        <div class="brand">
+          <span class="brandmark" aria-hidden="true">P<span>↗</span></span>
+          <div>
+            <strong>PathPassport</strong><span class="brand-sub">FILENAME COMPATIBILITY LAB</span>
+          </div>
+        </div>
+        <div class="local-tag"><span aria-hidden="true">⌂</span> Browser-local · read-only</div>
+        <a class="about-link" href="#scope">What gets checked?</a>
+      </header>
+      <main id="workspace">
+        <div class="workspace-heading">
+          <div>
+            <p class="eyebrow">INSPECT BEFORE YOU TRANSFER</p>
+            <h1>Will these names travel?</h1>
+            <p class="intro">
+              Find collisions and platform traps before a folder or archive moves.
+            </p>
+          </div>
+          <div class="version-label">OPEN SOURCE<span>v0.1.0</span></div>
+        </div>
+        <div class="workspace-grid">
+          <section class="input-panel" aria-labelledby="input-title">
+            <div class="panel-heading">
+              <span class="step">01</span>
+              <h2 id="input-title">Choose your paths</h2>
+            </div>
+            <div id="dropzone" class="dropzone">
+              <span class="file-glyph" aria-hidden="true">▤</span
+              ><label for="file">Open a ZIP or JSON manifest</label>
+              <p>Drop a file here, or choose below</p>
+              <input
+                id="file"
+                type="file"
+                accept=".zip,.json,application/zip,application/json"
+              /><span class="small">ZIP ≤ 128 MiB · JSON ≤ 8 MiB · 20,000 entries</span>
+            </div>
+            <div class="textarea-label">
+              <label for="manifest">Or paste a JSON path list</label
+              ><button type="button" id="sample" class="text-button">Load sample</button>
+            </div>
+            <textarea
+              id="manifest"
+              spellcheck="false"
+              aria-describedby="manifest-help"
+              placeholder='["src/main.ts", "README.md"]'
+            ></textarea>
+            <p id="manifest-help" class="small">
+              JSON preserves names with newlines. You can also use objects with path and kind
+              fields.
+            </p>
+            <label class="field-label" for="profile">Destination profile</label
+            ><select id="profile">
+              <option value="windows">Windows · everyday shell workflows</option>
+              <option value="portable">Portable · conservative cross-platform</option></select
+            ><label class="field-label" for="root"
+              >Destination root <span class="optional">optional</span></label
+            ><input
+              id="root"
+              type="text"
+              placeholder="C:\Projects\release"
+              autocomplete="off"
+              aria-describedby="root-help"
+            />
+            <p id="root-help" class="small">
+              Adds a legacy path-length warning. This is not a universal Windows limit.
+            </p>
+            <div class="actions">
+              <button id="audit" class="primary">Audit names</button
+              ><button id="reset" class="secondary">Clear</button>
+            </div>
+            <p class="privacy-note">
+              Your files stay in this browser. ZIP payloads are never extracted or decompressed. No
+              uploads or saved history.
+            </p>
+          </section>
+          <section class="results-panel" aria-labelledby="results-title">
+            <div class="panel-heading result-heading">
+              <div class="heading-row">
+                <span class="step">02</span>
+                <h2 id="results-title">Inspection results</h2>
+              </div>
+              <span id="source-label" class="source-label">NO INPUT</span>
+            </div>
+            <div id="live" class="status-line" role="status" aria-live="polite">
+              Load paths to start an inspection.
+            </div>
+            <div id="result-body">
+              <div class="empty-state">
+                <span aria-hidden="true">⌕</span>
+                <h3>A map of the naming risks</h3>
+                <p>
+                  Load the sample to explore case collisions, reserved names, and Unicode
+                  differences.
+                </p>
+              </div>
+            </div>
+          </section>
+        </div>
+        <section id="scope" class="scope">
+          <div>
+            <p class="eyebrow">SMALL TOOL, EXPLICIT BOUNDARIES</p>
+            <h2>Names only. Nothing changes.</h2>
+            <p>
+              A clear result means no modeled issues were found. It does not certify a transfer,
+              archive integrity, or security.
+            </p>
+          </div>
+          <div class="scope-points">
+            <details>
+              <summary>Rules and target profiles</summary>
+              <p>
+                Both profiles inspect Windows forbidden characters, device names, trailing
+                dots/spaces, ASCII case collisions, implied directories, duplicate entries, path
+                traversal and Unicode ambiguities. Portable adds a common 255-byte UTF-8 component
+                budget. Volume and application rules vary.
+              </p>
+              <p>
+                Non-ASCII case and NFC-equivalent names are potential warnings. This tool does not
+                emulate NTFS/APFS comparison, and Windows does not automatically normalize Unicode
+                filenames.
+              </p>
+            </details>
+            <details>
+              <summary>Supported ZIPs and incomplete results</summary>
+              <p>
+                Classic single-disk ZIPs with stored or deflated payloads, ASCII or flagged UTF-8
+                names. ZIP64, encryption, unknown legacy encodings, alternate Unicode path fields,
+                malformed metadata and resource limits produce an incomplete result. ZIP payloads
+                and checksums are not verified.
+              </p>
+            </details>
+            <details>
+              <summary>Privacy, exports and command line</summary>
+              <p>
+                All analysis runs locally. Nothing is persisted by this app. Reports contain
+                original filenames and the optional destination root; review them before sharing.
+              </p>
+              <p>
+                The source package includes a Node CLI for JSON manifests, ZIP files, directory
+                trees and Git indexes. Symbolic links are listed, never followed. No rename, delete,
+                extraction or repair command exists.
+              </p>
+            </details>
+          </div>
+        </section>
+      </main>
+      <footer>
+        <span>PathPassport · Read-only by design</span>
+        <div>
+          <a href="./PathPassport-Offline.html" download>Offline app</a
+          ><a href="./PathPassport-0.1.0-Source.zip" download>Source package</a
+          ><a
+            href="https://learn.microsoft.com/en-us/windows/win32/fileio/naming-a-file"
+            target="_blank"
+            rel="noreferrer"
+            >Windows naming reference</a
+          >
+        </div>
+      </footer>
+    </div>
+    <script>
+      /*SCRIPT*/
+    </script>
+  </body>
+</html>

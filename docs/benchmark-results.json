@@ -1,0 +1,37 @@
+{
+  "date": "2026-09-30",
+  "node": "v24.19.0",
+  "os": "linux",
+  "arch": "x64",
+  "cpu": "INTEL(R) XEON(R) PLATINUM 8573C",
+  "method": "1 warmup; 5 measured parseManifest+audit runs, portable profile, performance.now; synthetic clean shallow names, no I/O or rendering",
+  "results": [
+    {
+      "entries": 1000,
+      "utf8Bytes": 25891,
+      "medianMs": 20.01,
+      "minMs": 11.43,
+      "maxMs": 46.2,
+      "complete": true,
+      "findings": 0
+    },
+    {
+      "entries": 10000,
+      "utf8Bytes": 277891,
+      "medianMs": 116.29,
+      "minMs": 97.13,
+      "maxMs": 132.24,
+      "complete": true,
+      "findings": 0
+    },
+    {
+      "entries": 20000,
+      "utf8Bytes": 577891,
+      "medianMs": 294.03,
+      "minMs": 225,
+      "maxMs": 354.8,
+      "complete": true,
+      "findings": 0
+    }
+  ]
+}

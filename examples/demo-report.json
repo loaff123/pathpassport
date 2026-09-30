@@ -1,0 +1,110 @@
+{
+  "schemaVersion": 1,
+  "toolVersion": "0.1.0",
+  "profile": "windows",
+  "complete": true,
+  "status": "issues",
+  "source": "manifest",
+  "entryCount": 10,
+  "directoryCount": 6,
+  "errorCount": 4,
+  "warningCount": 1,
+  "findings": [
+    {
+      "code": "ascii-case-collision",
+      "severity": "error",
+      "message": "Different spellings collide under ASCII case-insensitive comparison, including implied directories.",
+      "paths": [
+        "Assets",
+        "assets"
+      ],
+      "recommendation": "Choose distinct names for case-insensitive destinations. Case-sensitive configurations can behave differently."
+    },
+    {
+      "code": "file-directory",
+      "severity": "error",
+      "message": "A path is both a file and a directory, directly or through a child path.",
+      "paths": [
+        "data"
+      ],
+      "recommendation": "Resolve the conflicting structure at the source before transferring."
+    },
+    {
+      "code": "windows-device",
+      "severity": "error",
+      "message": "A component uses a reserved Windows device name, including when followed by an extension.",
+      "paths": [
+        "docs/CON.txt"
+      ],
+      "recommendation": "Choose a different base name. Reserved names apply in every directory."
+    },
+    {
+      "code": "windows-trailing",
+      "severity": "error",
+      "message": "A component ends in a dot or space, which Windows shell workflows do not support reliably.",
+      "paths": [
+        "notes/final."
+      ],
+      "recommendation": "Remove trailing dots/spaces at the source after reviewing all collisions."
+    },
+    {
+      "code": "unicode-normalization",
+      "severity": "warning",
+      "message": "Names are Unicode NFC-equivalent. Some tools or filesystems may merge them; Windows does not automatically normalize names.",
+      "paths": [
+        "café.md",
+        "café.md"
+      ],
+      "recommendation": "Check normalization behavior of the actual destination and tools."
+    }
+  ],
+  "problems": [],
+  "entries": [
+    {
+      "path": "README.md",
+      "kind": "file"
+    },
+    {
+      "path": "src/index.ts",
+      "kind": "file"
+    },
+    {
+      "path": "Assets/logo.svg",
+      "kind": "file"
+    },
+    {
+      "path": "assets/icon.svg",
+      "kind": "file"
+    },
+    {
+      "path": "docs/CON.txt",
+      "kind": "file"
+    },
+    {
+      "path": "notes/final.",
+      "kind": "file"
+    },
+    {
+      "path": "data",
+      "kind": "file"
+    },
+    {
+      "path": "data/2026.csv",
+      "kind": "file"
+    },
+    {
+      "path": "café.md",
+      "kind": "file"
+    },
+    {
+      "path": "café.md",
+      "kind": "file"
+    }
+  ],
+  "limitations": [
+    "A clear result means no modeled name issues were found, not a portability or security guarantee.",
+    "Unicode case and normalization checks are conservative warnings, not filesystem emulation.",
+    "ZIP payloads, checksums, malware and symlink targets are not inspected.",
+    "Reports contain filenames and optional destination root; review before sharing."
+  ]
+}
