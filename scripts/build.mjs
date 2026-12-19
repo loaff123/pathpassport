@@ -33,6 +33,8 @@ const js = app.outputFiles[0].text.replace(/<\/script/gi, '<\\/script');
 const css = await readFile('web/styles.css', 'utf8');
 let html = await readFile('web/index.html', 'utf8');
 html = html.replace('/*STYLE*/', () => css).replace('/*SCRIPT*/', () => js);
+// The HTML parser normalizes newlines before the browser checks the CSP hash.
+html = html.replace(/\r\n?/g, '\n');
 const inlineScript = html.match(/<script>([\s\S]*?)<\/script>/)[1];
 const sha = createHash('sha256').update(inlineScript).digest('base64');
 html = html.replace(

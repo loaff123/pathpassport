@@ -7,7 +7,7 @@ import { Window } from 'happy-dom';
 execFileSync(process.execPath, ['scripts/build.mjs']);
 const html = await readFile('site-dist/index.html', 'utf8');
 test('production inline script matches CSP hash and denies network connections', () => {
-  const script = html.match(/<script>([\s\S]*?)<\/script>/)![1];
+  const script = html.match(/<script>([\s\S]*?)<\/script>/)![1].replace(/\r\n?/g, '\n');
   const hash = html.match(/script-src 'sha256-([^']+)'/);
   assert.ok(hash, 'CSP must be present');
   assert.equal(hash[1], createHash('sha256').update(script).digest('base64'));

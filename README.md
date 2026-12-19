@@ -6,7 +6,7 @@ Before moving a source tree, releasing an archive, or asking a Windows teammate 
 
 Version 0.1.0 · MIT licensed · No npm registry publication yet.
 
-[Try the browser app](https://pathpassport.lyczz.chatgpt.site). [简体中文](docs/README.zh-CN.md)
+**[Check file names in your browser](https://loaff123.github.io/pathpassport/)** · [Alternate site](https://pathpassport.lyczz.chatgpt.site) · [简体中文](docs/README.zh-CN.md)
 
 ## Why another tool?
 

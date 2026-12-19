@@ -4,6 +4,8 @@ PathPassport 是一个只读的跨平台文件名与 ZIP 名称冲突检查工�
 
 这是 0.1.0 开源版，采用 MIT 许可。尚未发布到 npm 注册表。
 
+**[在线检查文件名与 ZIP 路径](https://loaff123.github.io/pathpassport/)** · [English](../README.md)
+
 ## 使用
 
 需要 Node.js 22 或更新版本。在源码目录运行 `npm ci`、`npm test`、`npm run check`、`npm run build`。构建后，CLI 不需要第三方运行时依赖。
